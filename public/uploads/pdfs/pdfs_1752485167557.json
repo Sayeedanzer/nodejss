@@ -1,0 +1,4337 @@
+{
+	"info": {
+		"_postman_id": "34c13ace-87b6-48a3-a134-adf8ef9b12ae",
+		"name": "lms-backend",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46081907"
+	},
+	"item": [
+		{
+			"name": "instructor",
+			"item": [
+				{
+					"name": "profile",
+					"item": [
+						{
+							"name": "Login-instructor",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"meera@skill.com\",\r\n  \"password\": \"123456\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/instructor/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-instrctor-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/instructor/get-instructor-profile-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"get-instructor-profile-details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-instructor-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "name",
+											"value": "Meera Jain J",
+											"type": "text"
+										},
+										{
+											"key": "email",
+											"value": "meera@skill.com",
+											"type": "text"
+										},
+										{
+											"key": "phone",
+											"value": "9876543210",
+											"type": "text"
+										},
+										{
+											"key": "qualification",
+											"value": "PhD",
+											"type": "text"
+										},
+										{
+											"key": "gender",
+											"value": "Female",
+											"type": "text"
+										},
+										{
+											"key": "bio",
+											"value": "Senior trainer",
+											"type": "text"
+										},
+										{
+											"key": "specialties",
+											"value": "[\"Node.js\", \"React\", \"Design Systems\"]",
+											"type": "text"
+										},
+										{
+											"key": "experience",
+											"value": "5 years",
+											"type": "text"
+										},
+										{
+											"key": "institute_name",
+											"value": "ABC Institute",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/home/anvesh-jarpati/Pictures/61c80624-80f2-4cf2-a9d6-3f194abcf93c.jpeg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/instructor/edit-instructor-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"edit-instructor-details"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "change-password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"oldPassword\": \"12341234\",\r\n  \"newPassword\": \"123456\",\r\n  \"confirmPassword\": \"123456\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/instructor/change-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "courses",
+					"item": [
+						{
+							"name": "Assigned courses",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/instructor/aasigned-courses",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"aasigned-courses"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-batches-by-course",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/instructor/get-batches-by-course/286",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"get-batches-by-course",
+										"286"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Dashboard",
+					"item": [
+						{
+							"name": "get-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{instructorToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/instructor/dashboard-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"instructor",
+										"dashboard-details"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "admin",
+			"item": [
+				{
+					"name": "Courses",
+					"item": [
+						{
+							"name": "add-get-update-delete-course",
+							"item": [
+								{
+									"name": "add-course",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"course\": {\r\n    \"name\": \"Cybersecurity & Ethical Hacking Masterclass\",\r\n    \"slug\": \"cybersecurity-ethical-hacking\",\r\n    \"overview\": \"Gain hands-on skills in cybersecurity fundamentals, network security, and ethical hacking techniques to safeguard modern systems.\",\r\n    \"duration_time\": \"10h\",\r\n    \"level\": \"Intermediate\",\r\n    \"amount\": 2199.0,\r\n    \"instructor_id\": 48,\r\n    \"instructor_name\": \"Ritika Sharma\",\r\n    \"price\": 1799,\r\n    \"category\": 9,\r\n    \"sub_categories\": [\r\n      \"Cybersecurity and Ethical Hacking\"\r\n    ],\r\n    \"is_upcoming\": 1,\r\n    \"start_date\": \"2025-12-20\",\r\n    \"instructorBadge\": \"Trending\",\r\n    \"is_installments\": 1\r\n  },\r\n  \"overviewDetails\": {\r\n    \"long_overview\": \"This course teaches you how to protect systems, detect vulnerabilities, and ethically test networks for security flaws. Build a strong foundation for a career in cybersecurity.\",\r\n    \"learning_outcomes\": [\r\n      \"Understand core cybersecurity principles\",\r\n      \"Perform penetration testing and vulnerability assessments\",\r\n      \"Use modern ethical hacking tools\",\r\n      \"Build secure network infrastructures\"\r\n    ],\r\n    \"requirements\": [\r\n      \"Basic networking knowledge is helpful\"\r\n    ],\r\n    \"faqs\": [\r\n      {\r\n        \"question\": \"Is this course legal?\",\r\n        \"answer\": \"Yes! All hacking techniques are taught ethically, within legal frameworks.\"\r\n      }\r\n    ]\r\n  },\r\n  \"curriculums\": [\r\n    {\r\n      \"title\": \"Cybersecurity Fundamentals\",\r\n      \"sequence\": 1,\r\n      \"description\": \"Learn the basics of protecting data and infrastructure.\",\r\n      \"duration\": \"00:09:00\"\r\n    },\r\n    {\r\n      \"title\": \"Ethical Hacking Tools\",\r\n      \"sequence\": 2,\r\n      \"description\": \"Hands-on practice with Kali Linux, Metasploit and other tools.\",\r\n      \"duration\": \"00:11:30\"\r\n    },\r\n    {\r\n      \"title\": \"Network Security & Pen Testing\",\r\n      \"sequence\": 3,\r\n      \"description\": \"Plan and execute secure penetration tests responsibly.\",\r\n      \"duration\": \"00:10:15\"\r\n    }\r\n  ]\r\n}\r\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/addFullCourse",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"addFullCourse"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-categories",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": ""
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/get-categories",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"get-categories"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-sub-categories",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": ""
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/get-sub-categories/10",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"get-sub-categories",
+												"10"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-course-full-details",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"course\": {\r\n    \"name\": \"Cybersecurity Fundamentals Bootcamp\",\r\n    \"slug\": \"cybersecurity-bootcamtttp\",\r\n    \"overview\": \"Get hands-on with core cybersecurity concepts, ethical hacking, and data protection fundamentals.\",\r\n    \"duration_time\": \"8h\",\r\n    \"level\": \"Intermediate\",\r\n    \"amount\": 999.0,\r\n    \"instructor_id\": 39,\r\n    \"instructor_name\": \"Olivia Martinezu\",\r\n    \"price\": 699,\r\n    \"category\": \"10\",\r\n    \"image\": \"https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop\",\r\n    \"sub_categories\": [\r\n      \"Cybersecurity and Ethical Hacking\",\r\n      \"CISA Compliance Awareness\",\r\n      \"HITRUST Compliance & Awareness\"\r\n    ],\r\n    \"is_upcoming\": 0,\r\n    \"start_date\": null,\r\n    \"instructorBadge\": \"Best Seller\",\r\n    \"max_installments\": 4,\r\n    \"is_installments\": 1\r\n  },\r\n  \"overviewDetails\": {\r\n    \"long_overview\": \"This Cybersecurity Fundamentals Bootcamp is tailored for professionals aiming to understand core principles of information security, threat mitigation, compliance frameworks like CISA and HITRUST, and ethical hacking techniques.\",\r\n    \"learning_outcomes\": [\r\n      \"Understand core cybersecurity threats and defenses\",\r\n      \"Develop awareness of compliance regulations (HIPAA, CISA)\",\r\n      \"Perform basic ethical hacking and vulnerability testing\",\r\n      \"Protect data integrity and implement access controls\"\r\n    ],\r\n    \"requirements\": [\r\n      \"Basic computer literacy\",\r\n      \"No prior cybersecurity experience needed\",\r\n      \"Laptop with internet access\"\r\n    ],\r\n    \"faqs\": [\r\n      {\r\n        \"question\": \"Is this course suitable for beginners?\",\r\n        \"answer\": \"Yes, it starts from the fundamentals of cybersecurity and compliance.\"\r\n      },\r\n      {\r\n        \"question\": \"Does this include hands-on labs?\",\r\n        \"answer\": \"Yes, you'll practice key concepts through guided labs and simulations.\"\r\n      }\r\n    ]\r\n  },\r\n  \"curriculums\": [\r\n    {\r\n      \"title\": \"Introduction to Cybersecurity\",\r\n      \"sequence\": 1,\r\n      \"description\": \"Learn key terms, types of attacks, and defense strategies.\",\r\n      \"duration\": \"00:07:30\",\r\n      \"content_url\": \"https://drive.google.com/file/d/1ctpi19iLonoXKkF0s7VieVYq9m4mLWkm/view?usp=drive_link\"\r\n    },\r\n    {\r\n      \"title\": \"Compliance Frameworks (CISA & HIPAA)\",\r\n      \"sequence\": 2,\r\n      \"description\": \"Understand how frameworks guide secure systems.\",\r\n      \"duration\": \"00:09:10\",\r\n      \"content_url\": \"https://drive.google.com/file/d/1ctpi19iLonoXKkF0s7VieVYq9m4mLWkm/view?usp=drive_link\"\r\n    },\r\n    {\r\n      \"title\": \"Ethical Hacking Basics\",\r\n      \"sequence\": 3,\r\n      \"description\": \"Explore penetration testing and vulnerability scanning.\",\r\n      \"duration\": \"00:06:20\",\r\n      \"content_url\": \"https://drive.google.com/file/d/1ctpi19iLonoXKkF0s7VieVYq9m4mLWkm/view?usp=drive_link\"\r\n    }\r\n  ]\r\n}\r\n"
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/get-full-course-details/263",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"get-full-course-details",
+												"263"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "update-to-course",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"course\": {\r\n    \"name\": \"CSA & Data Visualization for Regulated Industries\",\r\n    \"slug\": \"csa-data-visualization-pharma\",\r\n    \"overview\": \"Combine Computer Software Assurance principles with modern data visualization techniques tailored for regulated sectors.\",\r\n    \"duration_time\": \"9h\",\r\n    \"level\": \"Intermediate\",\r\n    \"amount\": 1499.0,\r\n    \"instructor_id\": 49,\r\n    \"instructor_name\": \"Ankit Sharma\",\r\n    \"price\": 999,\r\n    \"category\": 8,\r\n    \"image\": \"https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=300&fit=crop\",\r\n    \"sub_categories\": [\r\n      \"Computer Software Assurance (CSA)\",\r\n      \"Data Analytics & Visualization\"\r\n    ],\r\n    \"is_upcoming\": 0,\r\n    \"start_date\": null,\r\n    \"instructorBadge\": \"Expert\",\r\n    \"is_installments\": 1\r\n  },\r\n  \"overviewDetails\": {\r\n    \"long_overview\": \"This course introduces the FDA-backed CSA approach and teaches professionals how to visualize validated data effectively. You’ll learn how to reduce testing burden using a risk-based approach and communicate findings through compelling dashboards using tools like Power BI or Tableau.\",\r\n    \"learning_outcomes\": [\r\n      \"Apply CSA principles to software validation activities\",\r\n      \"Use risk-based thinking to reduce over-testing\",\r\n      \"Build interactive dashboards for compliance monitoring\",\r\n      \"Communicate quality and audit insights through visual data storytelling\"\r\n    ],\r\n    \"requirements\": [\r\n      \"Basic understanding of software or validationn\",\r\n      \"Familiarity with Excel or data tools helpful but not required\"\r\n    ],\r\n    \"faqs\": [\r\n      {\r\n        \"question\": \"Does this replace CSV knowledge?\",\r\n        \"answer\": \"No, it enhances CSV by focusing on critical thinking and efficiency under CSA.\"\r\n      },\r\n      {\r\n        \"question\": \"Are visualization tools taught hands-on?\",\r\n        \"answer\": \"Yes, examples in Power BI and Tableau are demonstrated with templates.\"\r\n      }\r\n    ]\r\n  },\r\n  \"curriculums\": [\r\n    {\r\n      \"title\": \"Computer Software Assurance (CSA) Essentials\",\r\n      \"sequence\": 1,\r\n      \"description\": \"Understand CSA vs CSV, and risk-based documentation approaches.\",\r\n      \"duration\": \"00:07:30\"\r\n    },\r\n    {\r\n      \"title\": \"Visualizing GxP Compliance Data\",\r\n      \"sequence\": 2,\r\n      \"description\": \"Learn how to translate quality metrics into charts and dashboards.\",\r\n      \"duration\": \"00:09:10\"\r\n    },\r\n    {\r\n      \"title\": \"Building a Compliance Storyboard\",\r\n      \"sequence\": 3,\r\n      \"description\": \"Design a live data dashboard for audits, inspections, or board reports.\",\r\n      \"duration\": \"00:06:20\"\r\n    },\r\n    {\r\n      \"title\": \"Computer Software Assurance (CSA) Essentials\",\r\n      \"sequence\": 4,\r\n      \"description\": \"Understand CSA vs CSV, and risk-based documentation approaches.\",\r\n      \"duration\": \"00:07:30\"\r\n    },\r\n    {\r\n      \"title\": \"Visualizing GxP Compliance Data\",\r\n      \"sequence\": 5,\r\n      \"description\": \"Learn how to translate quality metrics into charts and dashboards.\",\r\n      \"duration\": \"00:09:10\"\r\n    },\r\n    {\r\n      \"title\": \"Building a Compliance Storyboard\",\r\n      \"sequence\": 6,\r\n      \"description\": \"Design a live data dashboard for audits, inspections, or board reports.\",\r\n      \"duration\": \"00:06:20\"\r\n    }\r\n  ]\r\n}\r\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/updateCourse/263",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"updateCourse",
+												"263"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "delete-courses-completly",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/admin/deleteCourse/244",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"deleteCourse",
+												"244"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "gett-all-courses",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/courses?page=1&limit=2",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"courses"
+									],
+									"query": [
+										{
+											"key": "language",
+											"value": "English",
+											"disabled": true
+										},
+										{
+											"key": "level",
+											"value": "Intermediate",
+											"disabled": true
+										},
+										{
+											"key": "",
+											"value": "",
+											"disabled": true
+										},
+										{
+											"key": "sortOrder",
+											"value": "desc",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "2"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "students",
+					"item": [
+						{
+							"name": "show-students-pagination-by-role",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-students?page=1&limit=10&search=anvesh",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-students"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "search",
+											"value": "anvesh"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "student-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-student-details/8",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-student-details",
+										"8"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "instructor",
+					"item": [
+						{
+							"name": "request-instuctrors",
+							"item": [
+								{
+									"name": "get-requested-instrructors",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": ""
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/get-request-instrutors?page=1&limit=5&search=rajesh",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"get-request-instrutors"
+											],
+											"query": [
+												{
+													"key": "role",
+													"value": "student",
+													"disabled": true
+												},
+												{
+													"key": "page",
+													"value": "1"
+												},
+												{
+													"key": "limit",
+													"value": "5"
+												},
+												{
+													"key": "search",
+													"value": "rajesh"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "change-status-to-instructor",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"status\": \"pending\" // [\"pending\", \"active\", \"inactive\"];\n}"
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/update-to-instructor-status/105",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"update-to-instructor-status",
+												"105"
+											],
+											"query": [
+												{
+													"key": "role",
+													"value": "student",
+													"disabled": true
+												},
+												{
+													"key": "page",
+													"value": "1",
+													"disabled": true
+												},
+												{
+													"key": "limit",
+													"value": "5",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "show-instructorss-pagination-by-role",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-instructors?page=1&limit=50&search=john",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-instructors"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "50"
+										},
+										{
+											"key": "search",
+											"value": "john"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "instructor-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-instructor-details/104",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-instructor-details",
+										"104"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "50",
+											"disabled": true
+										},
+										{
+											"key": "search",
+											"value": "",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "contact",
+					"item": [
+						{
+							"name": "show-all-contact-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/contactMessages?page=1&limit=10&search=priya",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"contactMessages"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "search",
+											"value": "priya"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "blogs",
+					"item": [
+						{
+							"name": "get-instructors-names-ids",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-instructors-names",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-instructors-names"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "add-new-blog",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"title\": \"Mastering Debugging: Tools Every Developer Should Knowwwwwwwww\",\r\n  \"image\": \"https://images.unsplash.com/photo-1526378722568-ef1f1d1d1ab9?w=400&h=250&fit=crop\",\r\n  \"category\": \"Development Tools\",\r\n  \"instructor_id\": 49,\r\n  \"excerpt\": \"Struggling to find bugs? These modern tools and techniques will make debugging faster and more effective.\",\r\n  \"content\": \"Debugging can be frustrating, but with the right tools like Chrome DevTools, VSCode Debugger, and logging strategies, developers can turn errors into learning opportunities...\",\r\n  \"key_benefits\": [\r\n    \"Faster error resolution\",\r\n    \"Improved code quality\",\r\n    \"Confidence in deployments\"\r\n  ],\r\n  \"publish_date\": \"2024-06-04\",\r\n  \"read_time\": \"5 min read\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/addBlogs",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"addBlogs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "New Request",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Mastering Debugging: The Ultimate Guide to Modern Developer Tools and Best Practices\",\n  \"image\": \"https://example.com/updated-image.jpg\",\n  \"category\": \"Development Tools\",\n  \"instructor_id\": 49,\n  \"excerpt\": \"Debugging is not just about fixing bugs—it's a mindset. This updated guide walks you through essential tools, techniques, and strategies every developer should master in 2024.\",\n  \"content\": \"In modern software development, debugging goes far beyond console.log and breakpoints. Whether you're working in JavaScript, Python, or any modern language, efficient debugging is the key to faster releases and fewer bugs in production. \\n\\nThis guide explores powerful tools such as Chrome DevTools, Visual Studio Code Debugger, Postman for API testing, and advanced logging frameworks. You’ll also learn practical strategies like binary search debugging, rubber ducking, using watchers, and trace-based diagnosis for more complex issues.\\n\\nMoreover, we cover team debugging workflows using Git, collaboration on error tracking via Sentry, and how to write code that's easier to debug by design. With the rise of distributed systems, we’ll touch on remote debugging, performance profiling, and observability.\\n\\nBy the end of this guide, you’ll not only have a toolbox of debugging utilities but also a stronger debugging mindset.\",\n  \"key_benefits\": [\n    \"Accelerated bug resolution with modern tools\",\n    \"Better understanding of application runtime behavior\",\n    \"Enhanced collaboration and debugging in teams\",\n    \"Reduced production downtime through proactive diagnosis\",\n    \"Confidence in deploying code with fewer regressions\",\n    \"Mastery of debugging complex asynchronous flows and APIs\",\n    \"Increased productivity through efficient tooling\",\n    \"Improved debugging habits using version control and snapshots\",\n    \"Exposure to advanced techniques like remote debugging and tracing\"\n  ],\n  \"publish_date\": \"05 Jul 2024\",\n  \"read_time\": \"12 min read\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/update-to-the-blog/25",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"update-to-the-blog",
+										"25"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "all-blog-with-pagination",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/paginated-six-blogs",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"paginated-six-blogs"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-blog-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-blog-details/25",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-blog-details",
+										"25"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-blog",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/delete-blog/30",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"delete-blog",
+										"30"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "payments",
+					"item": [
+						{
+							"name": "fetch-payments",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"a@j.com\",\r\n    \"password\": \"123123\",\r\n    \"role\": \"student\"\r\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/coursePayments?page=1&limit=10 &status=paid",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"coursePayments"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10 "
+										},
+										{
+											"key": "status",
+											"value": "paid"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "services",
+					"item": [
+						{
+							"name": "add-services",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"title\": \"Testing - Create Service\",\r\n  \"service_description\": \"This is a test description used for testing the creation of a new service record.\",\r\n  \"our_offering\": [\r\n    \"Test Offering 1\",\r\n    \"Test Offering 2\",\r\n    \"Test Offering 3\"\r\n  ],\r\n  \"image\": \"https://via.placeholder.com/300x200.png?text=Create+Test\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/add-service",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"add-service"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "our-services",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-our-services",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-our-services"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-services",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-single-service-details/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-single-service-details",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-to-our-service",
+							"request": {
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"title\": \"Testing - updating Service\",\n  \"service_description\": \"This is a test description used for testing the creation of a new service record.\",\n  \"our_offering\": [\n    \"Test Offering 1\",\n    \"Test Offering 2\",\n    \"Test Offering 3\"\n  ]\n}\n\n // image \n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/update-to-our-service/5",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"update-to-our-service",
+										"5"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-services",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/delete-service/10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"delete-service",
+										"10"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "profile",
+					"item": [
+						{
+							"name": "Forgot-password",
+							"item": [
+								{
+									"name": "forgot-passsword-otp-mail",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/otp-for-forgot-password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"otp-for-forgot-password"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "verify-otp-forgot-password",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\",\r\n    \"otp\": \"990330\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/verify-otp",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"verify-otp"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "reset-password",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\",\r\n    \"reset_token\": \"1c410cc18d8f8856b23c71af779c73d01c665c9af4f3f02bc931c0e7ea515af2\",\r\n    \"new_password\": \"123456\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/admin/reset-password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"admin",
+												"reset-password"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "new-admin",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\",\r\n    \"password\": \"123456\",\r\n    \"name\": \"I'm Admin - SkillZMap\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/register",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "loginToken",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"123\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-admin-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"status\": \"pending\" // [\"pending\", \"active\", \"inactive\"];\n}"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-admin-profile-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-admin-profile-details"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-to-admin-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"Admin Update\",\n  \"email\": \"admin@skill.com\",\n  \"phone\": 9988776655,\n  \"bio\": \"Updated admin bio\"\n} // image\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/update-to-admin-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"update-to-admin-details"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "change-password",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"old_password\": \"current123\",\n  \"new_password\": \"newSecure456\",\n  \"confirm_password\": \"newSecure456\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/change-password",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"change-password"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "carousels",
+					"item": [
+						{
+							"name": "add-carousels-for-home-page",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "Updated Carousel Title",
+											"type": "text"
+										},
+										{
+											"key": "subtitle",
+											"value": "Updated subtitle here",
+											"type": "text"
+										},
+										{
+											"key": "is_active",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/home/anvesh-jarpati/Downloads/ChatGPT Image Jun 25, 2025, 01_58_32 PM.png"
+										},
+										{
+											"key": "link_url",
+											"value": "/courses",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/homepage-carousel",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"homepage-carousel"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-all-carouseles",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-carousels?page=1&limit=5&is_active=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-carousels"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "5"
+										},
+										{
+											"key": "is_active",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-carousele",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-single-carousel-details/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-single-carousel-details",
+										"1"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-to-carosele",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "title",
+											"value": "fdsfdds",
+											"type": "text"
+										},
+										{
+											"key": "is_active",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "image",
+											"type": "file",
+											"src": "/home/anvesh-jarpati/Downloads/Aesthetic-Dark-HD-Wallpaper-Moon.png"
+										},
+										{
+											"key": "subtitle",
+											"value": "dfsfs",
+											"type": "text"
+										},
+										{
+											"key": "link_url",
+											"value": "dsd",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/update-homepage-carousel/5",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"update-homepage-carousel",
+										"5"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-carouseles",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/homepage-carousel/8",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"homepage-carousel",
+										"8"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Dashboard",
+					"item": [
+						{
+							"name": "get-dashboard-details-counts",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/admin/dashboard-summary-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"dashboard-summary-details"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "new-version-batch",
+					"item": [
+						{
+							"name": "edit-batch",
+							"item": [
+								{
+									"name": "get-batch-detaikls-for-edit",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/batches/get-batch-details-for-edit/365",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"batches",
+												"get-batch-details-for-edit",
+												"365"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "update-batch-details",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "PUT",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"batch_name\": \"Batch 1 - September (Updated)\",\n  \"start_date\": \"2025-09-01\",\n  \"start_time\": \"10:00:00\",\n  \"end_time\": \"12:00:00\",\n  \"meeting_link\": \"https://zoom.us/j/123456789\"\n}\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/batches/update-batch-details/365",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"batches",
+												"update-batch-details",
+												"365"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "delete-batch",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{adminToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "DELETE",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/batches/delete-to-the-batch/365",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"batches",
+												"delete-to-the-batch",
+												"365"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "get-courses-for-batch",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"course_id\": 210,\r\n  \"start_time\": \"10:00:00\",\r\n  \"end_time\": \"12:00:00\",\r\n  \"start_date\": \"2025-07-15\",\r\n  \"end_date\": \"2025-12-30\",\r\n  \"course_type\": \"Online\",\r\n  \"batch_name\": \"July 2025 Morning Batch\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/get-courses-for-adding-to-batches",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"get-courses-for-adding-to-batches"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-instructors-names",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-instructors-names",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-instructors-names"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create-batch",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"course_id\": 310,\r\n  \"start_time\": \"10:00:00\",\r\n  \"end_time\": \"12:00:00\",\r\n  \"start_date\": \"2025-09-25\",\r\n  \"end_date\": \"2025-09-28\",\r\n  \"instructor_id\": 48,\r\n  \"batch_name\": \"August 2025 Morning Batch - 310\",\r\n  \"meeting_link\": \"https://youtu.be/Z38VzDtc_zc?si=V0VreDtplO9N5swu\",\r\n  \"lessons_count\": 3\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/create-batch",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"create-batch"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "courses-with-batch",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/courses-with-batches?page=1&limit=20",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"courses-with-batches"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "20"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-batch-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"course_id\": 210,\r\n  \"start_time\": \"10:00:00\",\r\n  \"end_time\": \"12:00:00\",\r\n  \"start_date\": \"2025-07-15\",\r\n  \"end_date\": \"2025-12-30\",\r\n  \"course_type\": \"Online\",\r\n  \"batch_name\": \"July 2025 Morning Batch\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/get-single-batch-details/350",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"get-single-batch-details",
+										"350"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "fetch-batches-by-course",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"course_id\": 210,\r\n  \"start_time\": \"10:00:00\",\r\n  \"end_time\": \"12:00:00\",\r\n  \"start_date\": \"2025-07-15\",\r\n  \"end_date\": \"2025-12-30\",\r\n  \"course_type\": \"Online\",\r\n  \"batch_name\": \"July 2025 Morning Batch\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/all-batches-by-course/260?page=1&limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"all-batches-by-course",
+										"260"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "lessons-details-in-batch",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"course_id\": 210,\r\n  \"start_time\": \"10:00:00\",\r\n  \"end_time\": \"12:00:00\",\r\n  \"start_date\": \"2025-07-15\",\r\n  \"end_date\": \"2025-12-30\",\r\n  \"course_type\": \"Online\",\r\n  \"batch_name\": \"July 2025 Morning Batch\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/lessons-details-in-batch/396?page=1&limit=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"lessons-details-in-batch",
+										"396"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1"
+										},
+										{
+											"key": "limit",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "change-lesson-status-in-batch",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/batches/updating-to-lesson-status-in-batch/batch_id/396/session_number/5/status/show",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"updating-to-lesson-status-in-batch",
+										"batch_id",
+										"396",
+										"session_number",
+										"5",
+										"status",
+										"show"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-video-link",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"video_link\": \"https://your-link.com/xyz\",\n  \"meeting_link\": \"https://your-link.com/xyz\",\n  \"batch_id\": 396,\n  \"session_number\": 1\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/batches/edit-video-link-to-lesson",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"batches",
+										"edit-video-link-to-lesson"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "student-feedback-for-home-page",
+					"item": [
+						{
+							"name": "get-all-students-feedback",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-students-feedback",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-students-feedback"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-student-feedback",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-single-student-feedback/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-single-student-feedback",
+										"1"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-all-students-id,name",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/get-all-students-for-feedback",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"get-all-students-for-feedback"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "create-student-feedback",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"user_id\": 120,\n  \"heading\": \"Tesing\",\n  \"paragraph\": \"After a decade on the Support Desk, I felt my career had stalled. Simplilearn's program offered a clear path from basics to intermediate skills, transforming me into a Machine Learning specialist and Data Scientist. It deepened my understanding of industry standards and helped me transition to the role of a Module Lead with a 50% pay raise.\",\n  \"video\": \"https://www.youtube.com/shorts/Zxl_DJjBeVI?feature=share\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/create-student-feedback",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"create-student-feedback"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update-student-feedback Copy",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"heading\": \"Updated heading here\",\n  \"paragraph\": \"Updated detailed feedback paragraph here.\",\n  \"video\": \"https://www.youtube.com/shorts/NEW_VIDEO_ID\"\n}\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/update-to-student-feedback/5",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"update-to-student-feedback",
+										"5"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete-student-feedback",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/admin/delete-students-feedback/5",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"admin",
+										"delete-students-feedback",
+										"5"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Test-image",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{adminToken}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/home/anvesh-jarpati/Downloads/WhatsApp Image 2025-06-23 at 9.47.21 AM.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{baseUrl}}/admin/testing-image",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"admin",
+								"testing-image"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Students",
+			"item": [
+				{
+					"name": "courses",
+					"item": [
+						{
+							"name": "course-overview",
+							"item": [
+								{
+									"name": "get-instrct-details",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/instructor/102",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"instructor",
+												"102"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-circullum-details",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/user/course-progress/8/205",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"course-progress",
+												"8",
+												"205"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "course-overview",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/overview/101",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"overview",
+												"101"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "reviews",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/reviews/101",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"reviews",
+												"101"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Full-course-details",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/single-course-details/232",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"single-course-details",
+												"232"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "single-course-payments-overview",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "// if already paid \r\n    payment_status: \"already paid\",\r\nemi due :\r\n    payment_status: \"pay next emi\"\r\nnot login or token miss:\r\n    payment_status: \"please login\"\r\nlogin but not enrolled course\r\n    payment_status: \"not enrolled\"\r\n",
+											"options": {
+												"raw": {
+													"language": "text"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/courses/single-course-payments/263",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"single-course-payments",
+												"263"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-course-lessons",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/user/get-course-lessons/305",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"get-course-lessons",
+												"305"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "course/home",
+							"item": [
+								{
+									"name": "filter-query",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{anveshToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/courses-page-data?category=Web Development&sub_category=Frontend",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"courses-page-data"
+											],
+											"query": [
+												{
+													"key": "price",
+													"value": "All",
+													"disabled": true
+												},
+												{
+													"key": "category",
+													"value": "Tech",
+													"disabled": true
+												},
+												{
+													"key": "language",
+													"value": "English",
+													"disabled": true
+												},
+												{
+													"key": "instructor",
+													"value": "Ahmed%20Hassan",
+													"disabled": true
+												},
+												{
+													"key": "level",
+													"value": "Intermediate",
+													"disabled": true
+												},
+												{
+													"key": "category",
+													"value": "Web Development"
+												},
+												{
+													"key": "sub_category",
+													"value": "Frontend"
+												}
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "filters-conditions",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/courses/courses-page-data/filters",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"courses",
+												"courses-page-data",
+												"filters"
+											],
+											"query": [
+												{
+													"key": "level",
+													"value": "Beginner",
+													"disabled": true
+												}
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "homePage",
+					"item": [
+						{
+							"name": "top-3-courses-ratings",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/courses/top",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"courses",
+										"top"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "upcomming-top-2-courses",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/courses/upcoming",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"courses",
+										"upcoming"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-top-3-blogs-homePAge",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"title\": \"Quick Test Blog\",\r\n  \"image\": \"https://via.placeholder.com/400x250\",\r\n  \"category\": \"Testing\",\r\n  \"instructor_id\": 49,\r\n  \"excerpt\": \"Short test excerpt.\",\r\n  \"content\": \"Short content here.\",\r\n  \"key_benefits\": [\"Test 1\", \"Test 2\"],\r\n  \"publish_date\": \"2024-12-10\",\r\n  \"read_time\": \"1 min read\",\r\n  \"comments_count\": 0\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/blogs/top-three",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"blogs",
+										"top-three"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "top-4-instructors-home-page",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/courses/topInstructors",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"courses",
+										"topInstructors"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "top-3-courses-bundles",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"phone\": \"9000939016\",\r\n  \"company\": \"New Startup company for me by me only me\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/coursesBundles/top-3",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"coursesBundles",
+										"top-3"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "home-page-Carousels",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/courses/home-page-carousels",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"courses",
+										"home-page-carousels"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "5-star-reviews",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Anvesh J\",\r\n  \"email\": \"a@j.com\",\r\n  \"password\": \"123123\",\r\n  \"role\": \"student\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Hyd University\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/comments/top-course-reviews-in-home-page",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"comments",
+										"top-course-reviews-in-home-page"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "student-feedback-with-vdo",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/courses/student-feedback",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"courses",
+										"student-feedback"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "blogs",
+					"item": [
+						{
+							"name": "comments",
+							"item": [
+								{
+									"name": "add-comment-in-blogs",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"blog_id\": 5,\r\n  \"user_id\": 10,\r\n  \"comment\": \"This was super useful, thank you!\"\r\n}\r\n"
+										},
+										"url": {
+											"raw": "{{baseUrl}}/comments/add",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"comments",
+												"add"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "get-all-comments",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json",
+												"type": "text"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"blog_id\": 5,\r\n  \"user_id\": 2,\r\n  \"comment\": \"This was super useful, thank you!\"\r\n}\r\n"
+										},
+										"url": {
+											"raw": "{{baseUrl}}/comments/blog-comments/5",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"comments",
+												"blog-comments",
+												"5"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Blog",
+							"item": [
+								{
+									"name": "get-blog-details",
+									"request": {
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/blogs/details/25",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"blogs",
+												"details",
+												"25"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "blogs-page-top-6",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/blogs/paginated-six-blogs?page=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"blogs",
+										"paginated-six-blogs"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "payments",
+					"item": [
+						{
+							"name": "EMIs-Payments",
+							"item": [
+								{
+									"name": "create-order-emi",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"emi_id\": 81,\n  \"amount\": 133.22\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/payments/create-next-emi-order",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"payments",
+												"create-next-emi-order"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "verifiy-payment-order",
+									"request": {
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"razorpay_order_id\": \"order_abc\",\n  \"razorpay_payment_id\": \"pay_abc\",\n  \"razorpay_signature\": \"sig\",\n  \"emi_id\": 81\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/payments/verify-next-emi-payment",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"payments",
+												"verify-next-emi-payment"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "create-order",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "  const handlePayment = async () => {\r\n    try {\r\n      // STEP 1: Create Razorpay Order from backend\r\n      const { data } = await axios.post('http://192.168.80.209:5000/api/payments/create-order', {\r\n        course_id,\r\n        amount: razorpay_payment_price,\r\n        payment_method\r\n        }, \r\n        {\r\n          headers: {\r\n            Authorization: `Bearer ${token}`\r\n        }\r\n  });\r\n\r\n      if (!data.success) {\r\n        alert(\"Failed to create Razorpay order\");\r\n        return;\r\n      }\r\n\r\n      // STEP 2: Configure Razorpay checkout\r\n      const options = {\r\n        key: 'rzp_test_qBNaVPuidAkRrk', // ⚠️ Replace with your real Razorpay Key ID\r\n        amount: data.amount,\r\n        currency: data.currency,\r\n        name: 'Ozrit Academy',\r\n        description: 'Course Payment',\r\n        order_id: data.orderId,\r\n        handler: async function (response) {\r\n          try {\r\n            // STEP 3: Verify payment after successful checkout\r\n              const verifyRes = await axios.post(\r\n                'http://192.168.80.209:5000/api/payments/verify-payment',\r\n                {\r\n                  razorpay_order_id: response.razorpay_order_id,\r\n                  razorpay_payment_id: response.razorpay_payment_id,\r\n                  razorpay_signature: response.razorpay_signature,\r\n                  payment_method: payment_method\r\n                },\r\n                {\r\n                  headers: {\r\n                    Authorization: `Bearer ${token}`\r\n                  }\r\n                }\r\n              );\r\n\r\n\r\n            if (verifyRes.data.success) {\r\n              alert(\"✅ Payment successful and verified!\");\r\n            } else {\r\n              alert(\"❌ Payment failed verification.\");\r\n            }\r\n          } catch (err) {\r\n            console.error(\"Verification error\", err);\r\n            alert(\"❌ Payment verification failed.\");\r\n          }\r\n        },\r\n        prefill: {\r\n          name: 'Anvesh Jarpati testing',\r\n          email: 'john@example.com',\r\n          contact: '9000939016',\r\n        },\r\n        theme: {\r\n          color: '#3399cc',\r\n        },\r\n      };\r\n\r\n      const razorpay = new window.Razorpay(options);\r\n      razorpay.open();\r\n\r\n    } catch (error) {\r\n      console.error(error);\r\n      alert(\"❌ Payment initiation failed.\");\r\n    }\r\n  };",
+									"options": {
+										"raw": {
+											"language": "javascript"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/payments",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"payments"
+									],
+									"query": [
+										{
+											"key": "role",
+											"value": "student",
+											"disabled": true
+										},
+										{
+											"key": "page",
+											"value": "1",
+											"disabled": true
+										},
+										{
+											"key": "limit",
+											"value": "5",
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-batches-on-this-course",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"payment_method\": \"3emis\" // full or 2emis or 3emis\r\n}\r\n\r\n// /payments/course-payment-preview/210     210 is the course_id"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/payments/get-batches-on-this-course/263",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"payments",
+										"get-batches-on-this-course",
+										"263"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "course-payment-preview",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"payment_method\": \"3emis\", // full or 2emis or 3emis\r\n    \"selected_batch_id\": \"366\"\r\n}\r\n\r\n// /payments/course-payment-preview/210     210 is the course_id",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/payments/course-payment-preview/263",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"payments",
+										"course-payment-preview",
+										"263"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Contact",
+					"item": [
+						{
+							"name": "contact-details",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"first_name\": \"Priya\",\r\n  \"last_name\": \"Sharma\",\r\n  \"email\": \"anvesh.sharma@example.com\",\r\n  \"phone\": \"9876543210\",\r\n  \"subject\": \"General Inquiry\",\r\n  \"message\": \"I'd like to know more about your courses.\",\r\n  \"message_type\": \"visit\" // contact or visit\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/contact/",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"contact",
+										""
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Profile-authentication",
+					"item": [
+						{
+							"name": "course-details-by-with-emi",
+							"item": [
+								{
+									"name": "course-details-with-emi",
+									"protocolProfileBehavior": {
+										"disableBodyPruning": true
+									},
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n  \"name\": \"Anvesh J\",\r\n  \"email\": \"a@j.com\",\r\n  \"password\": \"123123\",\r\n  \"role\": \"student\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Hyd University\"\r\n}\r\n"
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/course-and-emi-details",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"course-and-emi-details"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "course-details",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/user/course-overview-on-profile/263/367",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"course-overview-on-profile",
+												"263",
+												"367"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "lesson-details",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "GET",
+										"header": [],
+										"url": {
+											"raw": "{{baseUrl}}/user/course-lessons-with-batch-sessions/263/365",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"course-lessons-with-batch-sessions",
+												"263",
+												"365"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "add-course-reviews",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessToken}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"course_id\": 282,\n  \"review\": \"This course was very helpful!\",\n  \"rating\": 5   // number with 1 to 5\n}\n",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/user/add-course-review",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"user",
+												"add-course-review"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "password",
+							"item": [
+								{
+									"name": "forgot-passsword-otp-mail",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/email/otp-for-forgot-password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"email",
+												"otp-for-forgot-password"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "verify-otp-forgot-password",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\",\r\n    \"otp\": \"380814\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/email/verify-otp",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"email",
+												"verify-otp"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "reset-password",
+									"request": {
+										"auth": {
+											"type": "bearer",
+											"bearer": [
+												{
+													"key": "token",
+													"value": "{{accessKey}}",
+													"type": "string"
+												}
+											]
+										},
+										"method": "POST",
+										"header": [],
+										"body": {
+											"mode": "raw",
+											"raw": "{\r\n    \"email\": \"anveshjarpati@gmail.com\",\r\n    \"reset_token\": \"eb7101d10fa575bdc62a1991adc09f0a7a1ca3a75f0068f6d694dfb166b4e213\",\r\n    \"new_password\": \"123456\"\r\n}",
+											"options": {
+												"raw": {
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/email/reset-password",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"email",
+												"reset-password"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Register-student",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"MsD\",\r\n  \"email\": \"apple@in.com\",\r\n  \"password\": \"123456\",\r\n  \"role\": \"student\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Hyd University\",\r\n  \"confirm_password\": \"123456\",\r\n  \"experience\": \"4 months of experience\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/register",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"register"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Login",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"email\": \"student1@gmail.com\",\r\n  \"password\": \"12345678\",\r\n  \"role\": \"student\",\r\n  \"confirm_password\": \"12345678\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"login"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update-details",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Kabir Hasan\",\r\n  \"email\": \"a@gmail.com\",\r\n  \"phone\": \"9876543217\",\r\n  \"qualification\": \"B.Tech in Computer Science\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Coursera\",\r\n  \"experience\": \"6 months of experience\"\r\n}\r\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/edit",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"edit"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Billing-history",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Anvesh J\",\r\n  \"email\": \"a@j.com\",\r\n  \"password\": \"123123\",\r\n  \"role\": \"student\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Hyd University\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/billing-history",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"billing-history"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-profile-details",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{accessToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Anvesh J\",\r\n  \"email\": \"a@j.com\",\r\n  \"password\": \"123123\",\r\n  \"role\": \"student\",\r\n  \"gender\": \"Male\",\r\n  \"affiliation\": \"Hyd University\"\r\n}\r\n"
+								},
+								"url": {
+									"raw": "{{baseUrl}}/user/get-students-profile-details",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"user",
+										"get-students-profile-details"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "services",
+					"item": [
+						{
+							"name": "our-services",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/services/latest-services-home-page",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services",
+										"latest-services-home-page"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get-single-services",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{adminToken}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": ""
+								},
+								"url": {
+									"raw": "{{baseUrl}}/services/get-single-service-details/1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"services",
+										"get-single-service-details",
+										"1"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://192.168.80.108:5000/api",
+			"type": "string"
+		},
+		{
+			"key": "anveshToken",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6OCwiZW1haWwiOiJhYkBnbWFpbC5jb20iLCJpYXQiOjE3NDkxODkyOTcsImV4cCI6MTc0OTI3NTY5N30.mNI495OiqeRsLloo6PpzaQneQfywPeZVloYTo8nETFY",
+			"type": "string",
+			"disabled": true
+		},
+		{
+			"key": "accessToken",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAxLCJlbWFpbCI6InN0dWRlbnQxQGdtYWlsLmNvbSIsImlhdCI6MTc1MTI5MTMyOCwiZXhwIjoxNzgyODI3MzI4fQ.mRQ8J7ItBs9PoUqhpVntlHMQKL6-7kDzTvYCoe9ZVvg",
+			"type": "string"
+		},
+		{
+			"key": "adminToken",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MjAsImVtYWlsIjoiYXBwbGVAaW4uY29tIiwiaWF0IjoxNzUwOTEyMDcxLCJleHAiOjE3ODI0NDgwNzF9.Wt_QhcQCO4HiHaz4qds17-Al96UAT93HnxW96mV1bYs",
+			"type": "string"
+		},
+		{
+			"key": "instructorToken",
+			"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NDYsImVtYWlsIjoibWVlcmFAc2tpbGwuY29tIiwiaWF0IjoxNzUxNTM0MTIzLCJleHAiOjE3ODMwNzAxMjN9.nNGj3pN6ROIXIyZWoHNlOErl-kn0arhhIWih-OvuIOM",
+			"type": "string"
+		}
+	]
+}
